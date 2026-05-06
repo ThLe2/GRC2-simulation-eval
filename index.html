@@ -1,0 +1,1668 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Évaluation Jour 2 — Simulation Netflix | TMK Performances</title><style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#eef7f2;padding:1.5rem;min-height:100vh;color:#2c2c2a;line-height:1.55}
+.page{max-width:880px;margin:0 auto}
+
+/* HEADER */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:8px}
+.logo-row{display:flex;align-items:center;gap:8px}
+.tag-rcad{background:white;border:0.5px solid #c8dfd2;border-radius:20px;padding:4px 14px;font-size:11.5px;color:#5a7a6a;letter-spacing:.05em;cursor:default;user-select:none}
+
+/* BRIEFING */
+.briefing{background:white;border-radius:14px;border:0.5px solid #c8dfd2;padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.briefing-title{font-size:13px;font-weight:600;color:#2c7a50;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.briefing-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.brief-card{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6}
+.brief-card.role{background:#e8f4ee;border:0.5px solid #b8d8c8;color:#1a4a2c}
+.brief-card.info{background:#ede9fe;border:0.5px solid #c8b8e8;color:#3a1a5a}
+.brief-card-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.brief-card-label.g{color:#2c7a50}
+.brief-card-label.p{color:#7a3b8c}
+.criteria-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.crit-chip{background:#f4faf7;border:0.5px solid #c8dfd2;border-radius:20px;padding:3px 10px;font-size:11.5px;color:#5a7a6a;display:flex;align-items:center;gap:4px}
+.crit-dot{width:6px;height:6px;border-radius:50%}
+
+/* IDENTITY */
+.identity{background:white;border-radius:14px;border:0.5px solid #c8dfd2;padding:14px 18px;margin-bottom:1.25rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.identity label{font-size:11px;font-weight:600;color:#5a7a6a;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px}
+.identity input{border:1px solid #c8dfd2;border-radius:7px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fafafa;outline:none;transition:border-color .2s;width:220px}
+.identity input:focus{border-color:#2c7a50;background:white}
+.identity input:disabled{background:#f0f0f0;color:#888}
+
+/* DOSSIER NETFLIX */
+.dossier-toggle{background:white;border:1px solid #c8dfd2;border-radius:12px;padding:12px 18px;margin-bottom:1.25rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:.15s}
+.dossier-toggle:hover{border-color:#2c7a50;background:#f4faf7}
+.dossier-toggle-title{font-size:13px;font-weight:600;color:#1a1a18}
+.dossier-toggle-sub{font-size:11.5px;color:#5a7a6a;font-style:italic;margin-top:2px}
+.dossier-arrow{font-size:11px;color:#5a7a6a;transition:transform .2s}
+.dossier-toggle.open .dossier-arrow{transform:rotate(90deg)}
+.dossier-content{background:white;border:1px solid #c8dfd2;border-radius:12px;padding:0;margin-bottom:1.25rem;display:none;overflow:hidden}
+.dossier-content.show{display:block}
+.dossier-section{border-bottom:0.5px solid #e8e8e8;padding:14px 20px}
+.dossier-section:last-child{border-bottom:none}
+.dossier-section h3{font-size:13px;font-weight:700;color:#7a3b8c;margin-bottom:8px}
+.dossier-section p, .dossier-section li{font-size:12.5px;color:#3a3a38;line-height:1.65;margin-bottom:5px}
+.dossier-section ul{padding-left:20px}
+.forfait-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.forfait-table th, .forfait-table td{padding:7px 10px;text-align:left;border:1px solid #e0e0e0}
+.forfait-table th{background:#f4faf7;font-weight:700;color:#2c7a50;text-align:center}
+.forfait-table td.center{text-align:center}
+.forfait-table .price{font-weight:700;color:#1a1a18}
+.forfait-table .yes{color:#2c7a50;font-weight:600}
+.forfait-table .no{color:#c44a4a}
+
+/* PROGRESSION GLOBALE — 4 cas */
+.cas-progress{background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cas-progress-label{font-size:11.5px;color:#5a7a6a;font-weight:600;margin-right:4px}
+.cas-chip{border-radius:20px;padding:4px 11px;font-size:11.5px;font-weight:500;border:0.5px solid;transition:all .25s;display:flex;align-items:center;gap:5px}
+.cas-chip.pending{background:#f4faf7;color:#aaa;border-color:#c8dfd2}
+.cas-chip.active{background:#fff8e0;color:#b08010;border-color:#e8d898}
+.cas-chip.done{background:#e8f4ee;color:#2c7a50;border-color:#b8d8c8}
+
+/* CAS HEADER */
+.cas-header{background:white;border-radius:14px;border:0.5px solid #c8dfd2;padding:14px 18px;margin-bottom:1rem;display:flex;align-items:flex-start;gap:14px}
+.cas-num-big{background:linear-gradient(135deg,#2c7a50,#4a9a72);color:white;width:42px;height:42px;border-radius:10px;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:Georgia,serif}
+.cas-name{font-size:15px;font-weight:600;color:#1a1a18;margin-bottom:2px}
+.cas-tag{font-size:11.5px;color:#7a3b8c;font-style:italic;margin-bottom:5px}
+.cas-context{font-size:12.5px;color:#3a3a38;line-height:1.6;background:#fafafa;padding:8px 12px;border-radius:8px;border-left:3px solid #4a9a72;margin-top:6px}
+.cas-context strong{color:#1a4a2c;font-weight:600}
+
+/* PHONE INTERFACE */
+.phone{background:white;border-radius:16px;border:0.5px solid #c8dfd2;overflow:hidden;margin-bottom:1.25rem}
+.phone-bar{background:#f0faf5;padding:10px 16px;display:flex;align-items:center;gap:10px;border-bottom:0.5px solid #c8dfd2;flex-wrap:wrap}
+.call-indicator{display:flex;align-items:center;gap:6px}
+.call-dot{width:8px;height:8px;border-radius:50%;background:#4a9a72}
+.call-dot.ringing{background:#e6a817;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.call-label{font-size:12px;font-weight:500;color:#2c7a50}
+.call-label.ringing{color:#b08010}
+.call-label.ended{color:#8b1a1a}
+.caller-info{margin-left:auto;display:flex;align-items:center;gap:8px}
+.caller-avatar{width:28px;height:28px;border-radius:50%;background:#fde8f4;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#8b3a6c}
+.caller-name{font-size:12px;color:#5a7a6a}
+.timer-badge{background:#e8f4ee;border-radius:20px;padding:2px 10px;font-size:12px;color:#2c7a50;font-weight:500;font-variant-numeric:tabular-nums}
+.hangup-btn{background:#d9534f;color:white;border:none;border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;transition:.15s}
+.hangup-btn:hover{background:#b8423f;transform:translateY(-1px)}
+
+.steps-tracker{background:#fafafa;border-bottom:0.5px solid #e8e8e8;padding:8px 16px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tracker-label{font-size:11px;color:#5a7a6a;font-weight:500;margin-right:2px}
+.step-chip{border-radius:18px;padding:2px 10px;font-size:11px;font-weight:500;border:0.5px solid;transition:all .3s}
+.step-chip.pending{background:white;color:#aaa;border-color:#c8dfd2}
+.step-chip.active{background:#fff8e0;color:#b08010;border-color:#e8d898}
+.step-chip.done{background:#e8f4ee;color:#2c7a50;border-color:#b8d8c8}
+
+.chat{padding:16px;min-height:340px;max-height:480px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:#fafafa;position:relative}
+.start-overlay{position:absolute;inset:0;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:5}
+.start-title{font-size:20px;font-weight:700;color:#1a1a18;margin-bottom:8px;font-family:Georgia,serif}
+.start-sub{font-size:13px;color:#5a6661;line-height:1.55;margin-bottom:16px;max-width:480px}
+.btn-start{background:#2c7a50;color:white;border:none;border-radius:10px;padding:12px 28px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+.btn-start:hover{background:#237040;transform:translateY(-1px)}
+
+.msg{display:flex;flex-direction:column;max-width:78%}
+.msg.conseiller{align-self:flex-end;align-items:flex-end}
+.msg.client{align-self:flex-start;align-items:flex-start}
+.msg-sender{font-size:10.5px;font-weight:600;color:#5a7a6a;margin-bottom:3px}
+.msg.conseiller .msg-sender{color:#2c7a50}
+.msg.client .msg-sender{color:#8b3a6c}
+.msg-bubble{background:white;border:0.5px solid #d8e0d8;border-radius:14px;padding:8px 13px;font-size:13px;line-height:1.55;color:#1a1a18;white-space:pre-wrap;word-break:break-word}
+.msg.conseiller .msg-bubble{background:#e8f4ee;border-color:#b8d8c8;border-bottom-right-radius:4px}
+.msg.client .msg-bubble{background:white;border-bottom-left-radius:4px}
+
+.system-msg{align-self:center;font-size:11px;color:#888;font-style:italic;background:white;border:0.5px solid #e0e0e0;border-radius:12px;padding:3px 10px;margin:2px 0}
+
+.typing-bubble{background:white;border:0.5px solid #d8e0d8;border-radius:14px;padding:10px 14px;display:flex;gap:4px;align-items:center}
+.typing-dot{width:6px;height:6px;border-radius:50%;background:#aaa;animation:typingDot 1.2s infinite}
+.typing-dot:nth-child(2){animation-delay:.15s}
+.typing-dot:nth-child(3){animation-delay:.3s}
+@keyframes typingDot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+
+.input-zone{background:white;border-top:0.5px solid #e8e8e8;padding:12px 14px;display:flex;gap:8px;align-items:flex-end}
+.input-wrap{flex:1}
+.chat-input{width:100%;border:1px solid #d8e0d8;border-radius:8px;padding:8px 11px;font-size:13px;font-family:inherit;color:#1a1a18;background:white;outline:none;resize:none;line-height:1.55;min-height:38px;transition:border-color .2s}
+.chat-input:focus{border-color:#4a9a72}
+.chat-input:disabled{background:#f4f4f4;color:#888}
+.hint-text{font-size:10.5px;color:#aaa;margin-top:3px;font-style:italic}
+.send-btn{background:#2c7a50;color:white;border:none;border-radius:8px;padding:0;width:38px;height:38px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.15s;flex-shrink:0}
+.send-btn:hover:not(:disabled){background:#237040}
+.send-btn:disabled{background:#bbb;cursor:not-allowed}
+
+/* CR ZONE — apparaît après l'appel */
+.cr-zone{background:white;border-radius:14px;border:0.5px solid #c8b8e8;overflow:hidden;margin-bottom:1.25rem;display:none}
+.cr-zone.show{display:block;animation:slideUp .35s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cr-head{background:#7a3b8c;padding:11px 18px;color:white;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.cr-head-title{font-size:13px;font-weight:600}
+.cr-head-sub{font-size:11px;opacity:.9;font-style:italic}
+.cr-body{padding:14px 18px}
+.cr-help{font-size:12px;color:#5a7a6a;background:#f4faf7;border-left:3px solid #2c7a50;border-radius:0 6px 6px 0;padding:8px 12px;margin-bottom:10px;line-height:1.55}
+.cr-help strong{color:#2c7a50}
+.cr-textarea{width:100%;border:1px solid #ddd;border-radius:8px;padding:9px 12px;font-size:13px;font-family:inherit;color:#1a1a18;background:#fafafa;outline:none;resize:vertical;line-height:1.6;min-height:90px;transition:border-color .2s}
+.cr-textarea:focus{border-color:#7a3b8c;background:white}
+.cr-textarea.filled{border-color:#7a3b8c;background:white}
+.cr-textarea:disabled{background:#f4f4f4;color:#3a3a38;cursor:default}
+.cr-actions{display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px}
+.cr-count{font-size:11px;color:#888}
+.cr-count.ok{color:#2c7a50;font-weight:500}
+.btn-cr-next{background:#7a3b8c;color:white;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:inherit;transition:.15s}
+.btn-cr-next:hover:not(:disabled){background:#6a2f7a;transform:translateY(-1px)}
+.btn-cr-next:disabled{background:#bbb;cursor:not-allowed;transform:none}
+
+.paste-warn{font-size:11.5px;color:#8b1a1a;background:#fff0f0;border:0.5px solid #f5b8b8;border-radius:6px;padding:5px 10px;margin-top:5px;display:none;align-items:center;gap:5px;line-height:1.4}
+.paste-warn.show{display:flex}
+
+/* EVAL FINAL */
+.final-eval{background:white;border-radius:14px;overflow:hidden;margin-bottom:1.25rem;display:none;border:0.5px solid #c8dfd2}
+.final-eval.show{display:block}
+.final-top{padding:20px 22px;color:white;background:linear-gradient(135deg,#2c7a50,#4a9a72)}
+.final-top.partial{background:linear-gradient(135deg,#c68a2e,#e0a44a)}
+.final-top.low{background:linear-gradient(135deg,#7A3090,#a04ab0)}
+.final-score{font-size:42px;font-weight:700;font-family:Georgia,serif;line-height:1}
+.final-score-sub{font-size:13px;opacity:.9;margin-top:3px}
+.final-msg{font-size:13.5px;margin-top:10px;line-height:1.55}
+.final-detail{padding:16px 22px;background:#fafafa}
+.final-cas-row{padding:10px 14px;background:white;border:0.5px solid #e8e8e8;border-radius:8px;margin-bottom:8px}
+.final-cas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.final-cas-name{font-size:13px;font-weight:600;color:#1a1a18}
+.final-cas-pts{font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px}
+.final-cas-pts.ok{background:#e8f4ee;color:#2c7a50}
+.final-cas-pts.partial{background:#fff8e0;color:#b08010}
+.final-cas-pts.ko{background:#fde8e8;color:#8b1a1a}
+.final-cas-comment{font-size:11.5px;color:#5a6661;line-height:1.55}
+
+/* DOWNLOAD ZONE */
+.download-zone{background:white;border:0.5px solid #c8dfd2;border-radius:12px;padding:18px 22px;margin-bottom:1.25rem;display:none}
+.download-zone.show{display:block}
+.dl-title{font-size:14px;font-weight:600;color:#1a1a18;margin-bottom:6px}
+.dl-text{font-size:12.5px;color:#5a7a6a;margin-bottom:12px;line-height:1.55}
+.btn{background:#2c7a50;color:white;border:none;border-radius:8px;padding:10px 22px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;font-family:inherit}
+.btn:hover:not(:disabled){background:#237040;transform:translateY(-1px)}
+.btn-purple{background:#7A3090}
+.btn-purple:hover:not(:disabled){background:#5A1870}
+
+/* MODALES */
+.modal-backdrop{position:fixed;inset:0;background:rgba(26,42,36,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem}
+.modal-backdrop.show{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{background:white;border-radius:14px;max-width:520px;width:100%;padding:24px 22px;text-align:center;box-shadow:0 24px 48px rgba(0,0,0,.18);animation:slideUp .24s ease}
+.modal-icon{font-size:42px;line-height:1;margin-bottom:10px}
+.modal-title{font-size:20px;font-weight:700;color:#1a1a18;margin-bottom:10px;font-family:Georgia,serif}
+.modal-text{font-size:13.5px;color:#3a3a38;line-height:1.55;margin-bottom:18px}
+.modal-text strong{color:#8b1a1a}
+.modal-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-cancel,.btn-confirm{border:none;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-cancel{background:#eee;color:#3a3a38}
+.btn-cancel:hover{background:#ddd}
+.btn-confirm{background:#2c7a50;color:white}
+.btn-confirm:hover{background:#237040}
+
+/* MODALE FICHE NETFLIX (plein écran, scrollable) */
+.fiche-modal-backdrop{position:fixed;inset:0;background:rgba(26,42,36,.6);backdrop-filter:blur(3px);display:none;z-index:1100;animation:fadeIn .2s ease}
+.fiche-modal-backdrop.show{display:flex;align-items:flex-start;justify-content:center;padding:2vh 1rem}
+.fiche-modal{background:white;border-radius:14px;max-width:780px;width:100%;max-height:96vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 24px 48px rgba(0,0,0,.25);animation:slideUp .25s ease}
+.fiche-modal-head{background:#2c7a50;color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-shrink:0}
+.fiche-modal-title{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.fiche-modal-actions{display:flex;align-items:center;gap:8px}
+.fiche-modal-close{background:rgba(255,255,255,.15);color:white;border:none;border-radius:8px;width:32px;height:32px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;line-height:1;transition:.15s}
+.fiche-modal-close:hover{background:rgba(255,255,255,.3)}
+.fiche-modal-pdf-btn{background:white;color:#2c7a50;border:none;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;font-family:inherit;transition:.15s}
+.fiche-modal-pdf-btn:hover{background:#f4faf7}
+.fiche-modal-body{overflow-y:auto;padding:0;flex:1}
+
+/* BOUTON FLOTTANT FICHE */
+.fiche-floating{position:fixed;bottom:22px;right:22px;background:#2c7a50;color:white;border:none;border-radius:50px;padding:11px 18px;font-size:13px;font-weight:600;cursor:pointer;display:none;align-items:center;gap:7px;box-shadow:0 6px 18px rgba(44,122,80,.4);z-index:500;font-family:inherit;transition:.15s}
+.fiche-floating:hover{background:#237040;transform:translateY(-2px);box-shadow:0 8px 22px rgba(44,122,80,.5)}
+.fiche-floating.show{display:inline-flex}
+.fiche-floating-pulse{position:absolute;inset:0;border-radius:50px;background:#2c7a50;opacity:.4;animation:floatPulse 2s infinite;pointer-events:none}
+@keyframes floatPulse{0%{transform:scale(1);opacity:.4}100%{transform:scale(1.15);opacity:0}}
+@media(max-width:560px){
+  .fiche-floating{bottom:14px;right:14px;padding:10px 14px;font-size:12px}
+  .fiche-modal{max-height:100vh;border-radius:0;height:100vh}
+  .fiche-modal-backdrop{padding:0}
+}
+
+/* LOCKED SCREEN */
+.locked-screen{background:white;border:0.5px solid #c8b8e8;border-radius:14px;padding:30px 26px;text-align:center;display:none}
+.locked-screen.show{display:block}
+.locked-icon{font-size:46px;margin-bottom:8px}
+.locked-title{font-size:20px;font-weight:700;color:#4A1F4F;margin-bottom:8px;font-family:Georgia,serif}
+.locked-text{font-size:13px;color:#5a6661;line-height:1.65;margin-bottom:14px;max-width:520px;margin-left:auto;margin-right:auto}
+.locked-text strong{color:#2c7a50}
+
+@media(max-width:560px){
+  body{padding:1rem}
+  .briefing-grid{grid-template-columns:1fr}
+  .identity input{width:100%}
+}
+</style></head><body><div class="page">
+
+<div class="top">
+  <div class="logo-row">
+    <img src="data:image/png;base64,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" alt="TMK Performances" style="height:36px;width:auto">
+  </div>
+  <span class="tag-rcad">RCAD — Jour 2 · Évaluation</span>
+</div>
+
+<!-- LOCKED SCREEN -->
+<div class="locked-screen" id="lockedScreen">
+  <div class="locked-icon">🔒</div>
+  <div class="locked-title">Évaluation déjà réalisée</div>
+  <div class="locked-text">Cette évaluation ne peut être <strong>réalisée qu'une seule fois</strong>. Vous avez déjà terminé les 4 cas.<br><br>Vous pouvez télécharger à nouveau votre bilan à transmettre au formateur.</div>
+  <button class="btn btn-purple" onclick="exportBilan()">📄 Télécharger mon bilan</button>
+  <div style="font-size:10.5px;color:#aaa;margin-top:18px;font-style:italic">Formateur : 3 clics sur le tag « RCAD — Jour 2 · Évaluation » en haut pour réinitialiser.</div>
+</div>
+
+<!-- ZONE PRINCIPALE -->
+<div id="mainZone">
+
+<!-- PHASE 1 : INTRO + IDENTITÉ (avant le 1er cas) -->
+<div id="introZone">
+  <div class="briefing">
+    <div class="briefing-title">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#4a9a72" stroke-width="1.3"/><path d="M8 7v5" stroke="#4a9a72" stroke-width="1.3" stroke-linecap="round"/><circle cx="8" cy="5" r="1" fill="#4a9a72"/></svg>
+      Briefing — Évaluation pratique Cas Netflix
+    </div>
+    <div class="briefing-grid">
+      <div class="brief-card role">
+        <div class="brief-card-label g">Votre rôle</div>
+        Vous êtes <strong>conseiller(ère) commercial(e) Netflix</strong>. Vous allez recevoir <strong>4 appels entrants</strong> de prospects intéressés par l'offre. Pour chaque appel, appliquez la structure vue en cours et après chaque échange, rédigez le compte-rendu.
+      </div>
+      <div class="brief-card info">
+        <div class="brief-card-label p">Notation</div>
+        Chaque cas est noté <strong>sur 3 points</strong> par l'IA d'évaluation (qualité de l'échange + pertinence du compte-rendu). Note finale <strong>sur 12 points</strong>. À transmettre au formateur en fin de journée.
+      </div>
+    </div>
+    <div class="criteria-row">
+      <span style="font-size:11.5px;color:#5a7a6a;font-weight:500;margin-right:2px">Critères évalués :</span>
+      <div class="crit-chip"><div class="crit-dot" style="background:#4a9a72"></div>Présentation</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#7a3b8c"></div>Identification</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#4a9a72"></div>Reformulation</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#7a3b8c"></div>Argumentation C.A.B.P.</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#4a9a72"></div>Satisfaction</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#7a3b8c"></div>Prise de congé</div>
+      <div class="crit-chip"><div class="crit-dot" style="background:#4a9a72"></div>CR d'appel</div>
+    </div>
+  </div>
+
+  <div class="identity">
+    <div>
+      <label>Nom</label>
+      <input type="text" id="lastName" placeholder="DUPONT" oninput="updateIntro()">
+    </div>
+    <div>
+      <label>Prénom</label>
+      <input type="text" id="firstName" placeholder="Marie" oninput="updateIntro()">
+    </div>
+  </div>
+
+  <div style="display:flex;gap:10px;margin-bottom:1.25rem;flex-wrap:wrap">
+    <button class="btn" style="flex:1;min-width:200px;justify-content:center" onclick="openFiche()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 4a1 1 0 011-1h4l1 1.5h5a1 1 0 011 1V12a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      Consulter la fiche Netflix
+    </button>
+    <button class="btn btn-purple" style="flex:1;min-width:200px;justify-content:center" onclick="downloadFichePdf()">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M2 13h12" stroke="white" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Télécharger la fiche en PDF
+    </button>
+  </div>
+  <p style="font-size:11.5px;color:#7a3b8c;font-style:italic;margin-bottom:1.25rem;text-align:center">💡 La fiche restera <strong>consultable à tout moment</strong> pendant les appels via le bouton flottant en bas à droite.</p>
+
+  <div style="background:white;border-radius:12px;border:0.5px solid #c8dfd2;padding:14px 18px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+    <span id="introMsg" style="font-size:12.5px;color:#5a7a6a">Renseignez votre <strong>nom et prénom</strong> pour démarrer le 1<sup>er</sup> appel.</span>
+    <button class="btn" id="startEvalBtn" onclick="startEval()" disabled>
+      🎬 Démarrer l'évaluation (Cas 1)
+    </button>
+  </div>
+</div><!-- /introZone -->
+
+<!-- PHASE 2 : ZONE D'APPEL + CR (apparaît une fois introZone caché) -->
+<div id="callZone" style="display:none">
+
+  <!-- Progression globale 4 cas -->
+  <div class="cas-progress">
+    <span class="cas-progress-label">Progression :</span>
+    <span class="cas-chip pending" id="casChip0">Cas 1 · Mme Vantomme</span>
+    <span class="cas-chip pending" id="casChip1">Cas 2 · M. Leclercq</span>
+    <span class="cas-chip pending" id="casChip2">Cas 3 · Mme Cerri</span>
+    <span class="cas-chip pending" id="casChip3">Cas 4 · Mme Pasart</span>
+  </div>
+
+  <!-- En-tête du cas en cours (rempli dynamiquement) -->
+  <div class="cas-header" id="casHeader">
+    <div class="cas-num-big" id="casNumBig">1</div>
+    <div style="flex:1">
+      <div class="cas-name" id="casName">Cas prospect — Madame Vantomme</div>
+      <div class="cas-tag" id="casTag">Cinéphile · Profil familial</div>
+      <div class="cas-context" id="casContext"></div>
+    </div>
+  </div>
+
+  <!-- Téléphone -->
+  <div class="phone">
+    <div class="phone-bar">
+      <div class="call-indicator">
+        <div class="call-dot ringing" id="callDot"></div>
+        <span class="call-label ringing" id="callLabel">Appel entrant…</span>
+      </div>
+      <div class="caller-info">
+        <div class="caller-avatar" id="callerAvatar">MV</div>
+        <span class="caller-name" id="callerName">Marie Vantomme</span>
+        <span class="timer-badge" id="timer">00:00</span>
+        <button class="hangup-btn" id="hangupBtn" onclick="forceEndCall()" title="Raccrocher manuellement (si l'appel tarde à se terminer)" style="display:none">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8a5 5 0 0110 0v2a1 1 0 01-1 1h-1.5a.5.5 0 01-.5-.5V9.6a.5.5 0 00-.4-.5 8 8 0 00-3.2 0 .5.5 0 00-.4.5v.9a.5.5 0 01-.5.5H4a1 1 0 01-1-1V8z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Raccrocher
+        </button>
+      </div>
+    </div>
+    <div class="steps-tracker" id="stepsTracker">
+      <span class="tracker-label">Étapes :</span>
+      <span class="step-chip pending" id="step0">1 · Présentation</span>
+      <span class="step-chip pending" id="step1">2 · Identification</span>
+      <span class="step-chip pending" id="step2">3 · Découverte</span>
+      <span class="step-chip pending" id="step3">4 · Argumentation</span>
+      <span class="step-chip pending" id="step4">5 · Clôture</span>
+    </div>
+    <div class="chat" id="chat">
+      <div id="startOverlay" class="start-overlay">
+        <div class="start-title" id="startOverlayTitle">📞 Votre téléphone sonne…</div>
+        <div class="start-sub" id="startOverlaySub">Le prospect vous appelle. Décrochez et menez l'entretien en appliquant la structure de l'appel entrant.</div>
+        <button class="btn-start" onclick="startCall()">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4a1 1 0 011-1h2.5l1 2.5L6 6.5a8 8 0 003.5 3.5L11 9l2.5 1V12.5a1 1 0 01-1 1A11 11 0 013 4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          Décrocher
+        </button>
+      </div>
+    </div>
+    <div class="input-zone" id="inputZone" style="display:none">
+      <div class="input-wrap">
+        <textarea class="chat-input" id="chatInput" placeholder="Saisissez votre réponse…" rows="2" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+        <div class="hint-text">Maj+Entrée pour saut de ligne — Entrée pour envoyer</div>
+      </div>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9h14M9 2l7 7-7 7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Zone CR (apparaît après l'appel) -->
+  <div class="cr-zone" id="crZone">
+    <div class="cr-head">
+      <span class="cr-head-title">📝 Compte-rendu de l'appel</span>
+      <span class="cr-head-sub">Concis · Quelques phrases suffisent</span>
+    </div>
+    <div class="cr-body">
+      <div class="cr-help">
+        <strong>Rappel des règles :</strong> phrases courtes · style télégraphique autorisé · présent / passé composé · faits seulement (pas d'émotions ni jugement).
+      </div>
+      <textarea class="cr-textarea" id="crInput" placeholder="Ex : Mme Vantomme appelle. Hésite sur Netflix. A reçu blu-ray Samsung…" oninput="onCrInput()"></textarea>
+      <div class="paste-warn" id="crPasteWarn">⚠ Le copier-coller est désactivé — rédigez avec vos propres mots.</div>
+      <div class="cr-actions">
+        <span class="cr-count" id="crCount">0 caractère</span>
+        <button class="btn-cr-next" id="crNextBtn" onclick="validateCr()" disabled>
+          <span id="crNextLabel">Valider et passer au cas suivant</span>
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div><!-- /callZone -->
+
+<!-- PHASE 3 : RÉSULTATS FINAUX -->
+<div class="final-eval" id="finalEval">
+  <div class="final-top" id="finalTop">
+    <div class="final-score"><span id="finalScore">0</span> <span style="font-size:24px;opacity:.7">/ 12</span></div>
+    <div class="final-score-sub" id="finalScoreSub">0% de réussite</div>
+    <div class="final-msg" id="finalMsg"></div>
+  </div>
+  <div class="final-detail" id="finalDetail"></div>
+</div>
+
+<div class="download-zone" id="downloadZone">
+  <div class="dl-title">📄 Téléchargez votre bilan complet</div>
+  <div class="dl-text">Ce fichier reprend votre identité, l'ensemble des transcriptions des 4 appels, vos comptes-rendus, l'évaluation IA pour chaque cas et la grille de notation finale. <strong>Transmettez-le au formateur</strong> en fin de journée.</div>
+  <button class="btn btn-purple" onclick="exportBilan()">📥 Télécharger mon bilan</button>
+</div>
+
+</div><!-- /mainZone -->
+
+</div><!-- /page -->
+
+<!-- BOUTON FLOTTANT FICHE NETFLIX (visible pendant les appels) -->
+<button class="fiche-floating" id="ficheFloating" onclick="openFiche()">
+  <span class="fiche-floating-pulse"></span>
+  📂 Fiche Netflix
+</button>
+
+<!-- MODALE FICHE NETFLIX (consultable à tout moment) -->
+<div class="fiche-modal-backdrop" id="ficheModal">
+  <div class="fiche-modal">
+    <div class="fiche-modal-head">
+      <span class="fiche-modal-title">📂 Fiche Netflix — Informations produit</span>
+      <div class="fiche-modal-actions">
+        <button class="fiche-modal-pdf-btn" onclick="downloadFichePdf()" title="Télécharger en PDF">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M8 2v8m0 0L5 7m3 3l3-3M2 13h12" stroke="#2c7a50" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          PDF
+        </button>
+        <button class="fiche-modal-close" onclick="closeFiche()" title="Fermer (Échap)">×</button>
+      </div>
+    </div>
+    <div class="fiche-modal-body" id="ficheModalBody">
+      <!-- contenu injecté par JS -->
+    </div>
+  </div>
+</div>
+
+<!-- MODALES -->
+<div class="modal-backdrop" id="confirmEndModal">
+  <div class="modal-box">
+    <div class="modal-icon" style="color:#c68a2e">⚠</div>
+    <div class="modal-title">Terminer l'évaluation ?</div>
+    <div class="modal-text">Vous avez complété les <strong>4 cas</strong>. L'IA va analyser vos appels et générer la note finale. Cette action est <strong>irréversible</strong>.</div>
+    <div class="modal-btns">
+      <button class="btn-confirm" onclick="confirmEnd()">🚀 Lancer l'évaluation finale</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="downloadConfirmModal">
+  <div class="modal-box">
+    <div class="modal-icon" style="color:#2c7a50">✓</div>
+    <div class="modal-title">Bilan téléchargé !</div>
+    <div class="modal-text" style="text-align:left">
+      <div style="text-align:center;margin-bottom:12px">Le fichier <strong id="dlFileName" style="color:#2c7a50">Bilan_Eval_J2_XXX.html</strong> a été enregistré dans votre dossier <strong>Téléchargements</strong>.</div>
+      <div style="background:#f4faf7;border-left:3px solid #2c7a50;border-radius:0 6px 6px 0;padding:10px 12px;font-size:12.5px;line-height:1.65;color:#1a4a2a">
+        <strong>📌 Pour transmettre :</strong><br>
+        • Envoyez directement le HTML à votre formateur, <em>ou</em><br>
+        • Ouvrez-le, cliquez sur <em>« Imprimer / Enregistrer en PDF »</em>, et envoyez le PDF.
+      </div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-confirm" onclick="hideDownloadConfirm()" style="min-width:120px">Compris</button>
+    </div>
+  </div>
+</div>
+<script>/* ════════════════════════════════════════════════════════════
+   DONNÉES DES 4 CAS PROSPECTS NETFLIX
+   ════════════════════════════════════════════════════════════ */
+const CAS_DATA = [
+  {
+    name: "Madame Vantomme",
+    avatar: "MV",
+    tag: "Cinéphile · Profil familial",
+    crPlaceholder: 'Ex : Mme Vantomme — hésite sur Netflix. Mari fan, blu-ray Samsung. Souhaite voir « You ». Famille avec fils 8 ans...',
+    crExample: 'Mme Vantomme appelle. A reçu blu-ray Samsung à Noël (offert au mari). Mari déjà fan de Netflix. Veut suivre série « You ». Famille avec mari + fils de 8 ans, goûts différents. Présentation conseiller + identification. Reformulation besoin famille. Conseil forfait Standard 11,99€/mois : HD, 2 écrans simultanés, fonction Kids pour le fils. Premier mois gratuit, sans engagement. Cliente rassurée. Souhaite réfléchir avec son mari. Prise de congé.',
+    context: "Cela fait quelques mois que <strong>votre mari vous parle de Netflix</strong> pour pouvoir utiliser toutes les fonctionnalités du blu-ray Samsung que vous lui avez offert à Noël. N'étant pas grande adepte de cinéma, vous n'étiez pas emballée. Mais depuis une semaine, vos collègues parlent de <strong>« You »</strong> disponible uniquement sur Netflix, et cela vous donne envie. Vous hésitez par rapport à l'offre : va-t-elle s'adapter à vos goûts, ceux de votre mari et de votre <strong>fils de 8 ans</strong> ?",
+    systemPrompt: `Tu joues le rôle de Madame Vantomme, une cliente qui appelle le service client Netflix.
+
+SITUATION :
+- Tu hésites depuis quelques mois à t'abonner à Netflix car ton mari t'en parle (il a un blu-ray Samsung que tu lui as offert à Noël).
+- N'étant pas une grande adepte de cinéma, tu n'étais pas emballée au départ.
+- Mais depuis une semaine, tes collègues de travail parlent de la nouvelle série « You » disponible uniquement sur Netflix, et cela te donne envie de la suivre.
+- Tu as encore des réticences sur l'offre : tu te demandes si elle va s'adapter à TES goûts, ceux de ton MARI (cinéphile) et ceux de ton FILS de 8 ans.
+- Tu n'as pas d'idée précise du forfait à choisir.
+
+COMPORTEMENT :
+- Si le conseiller se présente bien (Netflix + son prénom), tu réponds chaleureusement.
+- Si le conseiller te demande ton nom, tu donnes : "Madame Vantomme".
+- Si le conseiller te demande l'objet de l'appel, tu expliques : "Bonjour, je vous appelle car je m'interroge sur Netflix. Mon mari m'en parle depuis longtemps et j'aimerais aussi suivre la série « You ». Mais j'ai un fils de 8 ans, je voudrais savoir si l'offre est adaptée à toute la famille."
+- Si le conseiller pose des questions de découverte (combien d'écrans, profils, fils...), tu réponds franchement.
+- Si le conseiller reformule bien ta demande, tu confirmes : "Oui c'est exactement ça."
+- Si le conseiller propose un forfait avec arguments (CABP), tu poses 1 ou 2 questions : "Et pour mon fils, comment ça marche ?", "C'est sans engagement ?".
+- Si le conseiller te rassure sur le contrôle parental (fonction « kids »), tu es satisfaite.
+- Si le conseiller te demande si tout est clair / si tu as d'autres questions, tu confirmes ta satisfaction.
+- Si le conseiller clôture professionnellement (remercie, souhaite bonne journée), tu réponds chaleureusement et tu termines par [FIN_APPEL].
+
+RÈGLES IMPORTANTES :
+- Réponds en 1 à 3 phrases maximum, comme au téléphone.
+- Parle en français naturel, avec de vraies émotions de cliente curieuse mais hésitante.
+- Adapte ton humeur : si le conseiller est rassurant → tu te détends ; s'il est expéditif → tu restes hésitante.
+- Ne joue jamais le rôle du conseiller.
+- Quand l'appel se termine naturellement, ajoute [FIN_APPEL] à la fin de ta réponse.`,
+    stepKeywords: [
+      ['netflix','bonjour','service','prénom','à votre service','me présente','vous écoute'],
+      ['vantomme','madame','votre nom','à qui','ai-je le plaisir'],
+      ['compris','reformul','if je vous','si je comprends','autrement dit','famille','fils','mari','cinéma','goûts','vous aimez'],
+      ['forfait','standard','premium','essentiel','propose','recommande','€','euros','écran','hd','kids','enfant','téléchargement','illimité'],
+      ['autre chose','bonne journée','au revoir','à bientôt','n\'hésitez','reste à','satisfait']
+    ]
+  },
+  {
+    name: "Monsieur Leclercq",
+    avatar: "ML",
+    tag: "Étudiant · Petit budget",
+    crPlaceholder: 'Ex : M. Leclercq — étudiant Lille. Hésite Netflix vs Amazon Prime. Budget serré...',
+    crExample: "M. Leclercq appelle. Vient d'emménager à Lille pour études de commerce. Cinéphile, mais plus de temps ni de moyens pour cinéma. Hésite entre Netflix et Amazon Prime Vidéo (ne peut s'abonner qu'à un seul). Présentation conseiller + identification. Reformulation besoin budget étudiant. Argumentation différenciation Netflix : catalogue séries originals exclusives, sans publicité, simplicité d'utilisation. Conseil forfait Essentiel 7,99€/mois (budget étudiant). Premier mois gratuit, sans engagement, résiliation à tout moment. Client convaincu, va tester. Prise de congé.",
+    context: "Vous venez d'<strong>emménager à Lille</strong> pour vos études de commerce. Cinéphile de père en fils, vos études ne vous permettent plus d'aller au cinéma faute de temps mais aussi de moyens. Les séries Netflix semblent être un bon compromis mais <strong>vous hésitez encore avec Amazon Prime Vidéo</strong>. Vous ne pouvez pas vous permettre de vous abonner aux deux.",
+    systemPrompt: `Tu joues le rôle de Monsieur Leclercq, un client qui appelle le service client Netflix.
+
+SITUATION :
+- Tu viens d'emménager à Lille pour des études de commerce.
+- Cinéphile de père en fils, tu n'as plus le temps ni les moyens d'aller au cinéma.
+- Tu hésites entre Netflix et Amazon Prime Vidéo. Tu ne peux pas te permettre les deux (budget étudiant serré).
+- Tu attends qu'on te convainque que NETFLIX est le meilleur choix pour toi.
+
+COMPORTEMENT :
+- Si le conseiller se présente bien, tu réponds poliment.
+- Si on te demande ton nom : "Monsieur Leclercq".
+- Si on te demande l'objet : "Bonjour, je suis étudiant à Lille, je viens d'emménager. Je suis cinéphile mais avec mes études j'ai plus le temps ni les moyens d'aller au cinéma. J'hésite entre Netflix et Amazon Prime Vidéo, je ne peux m'abonner qu'à un seul. Que pouvez-vous me proposer ?"
+- Si on pose des questions de découverte (genres préférés, écrans utilisés...), tu réponds.
+- Tu peux relancer : "Mais Amazon Prime fait pareil non ?" ou "Le prix c'est combien ?".
+- Si on argumente (CABP) sur les avantages spécifiques de Netflix vs Amazon (catalogue séries, originals, sans pub, simplicité...), tu écoutes.
+- Tu poses au moins une question sur le PRIX (forfait Essentiel à 7,99€).
+- Si on te rassure sur le 1er mois gratuit + sans engagement, tu te montres convaincu.
+- Si le conseiller demande ta satisfaction, tu confirmes.
+- Si le conseiller clôture bien, tu réponds et tu termines par [FIN_APPEL].
+
+RÈGLES :
+- 1 à 3 phrases max.
+- Français naturel, ton d'étudiant pragmatique.
+- Si conseiller convaincant → tu te laisses convaincre. Sinon, tu dis "je vais réfléchir".
+- Ne joue jamais le rôle du conseiller.
+- Termine par [FIN_APPEL] quand l'appel se finit naturellement.`,
+    stepKeywords: [
+      ['netflix','bonjour','service','prénom','à votre service','me présente','vous écoute'],
+      ['leclercq','monsieur','votre nom','à qui','ai-je le plaisir'],
+      ['compris','reformul','si je','autrement dit','étudiant','budget','prime vidéo','amazon','cinéphile','genres','quel type'],
+      ['forfait','essentiel','standard','€','7,99','propose','recommande','catalogue','originals','sans pub','simple','sans engagement','gratuit','1er mois','premier mois'],
+      ['autre chose','bonne journée','au revoir','à bientôt','n\'hésitez','satisfait']
+    ]
+  },
+  {
+    name: "Madame Cerri",
+    avatar: "MC",
+    tag: "Couple nostalgique · 35 ans",
+    crPlaceholder: 'Ex : Mme Cerri — 35 ans, couple. Fan années 90 (Friends, Bel Air). Maman aime polars...',
+    crExample: "Mme Cerri appelle. 35 ans, en couple. Tous deux fans des années 90 : Friends, Le Prince de Bel Air, That 70's Show. Maman vit parfois chez eux, raffole des polars. Présentation conseiller + identification. Reformulation besoin séries cultes 90s + polars. Confirmation présence des séries demandées sur Netflix + catalogue polars (Narcos…). Conseil forfait Standard 11,99€/mois : 2 écrans simultanés (couple + maman), HD, illimité. Premier mois gratuit. Cliente ravie. Prise de congé.",
+    context: "Vous avez <strong>35 ans</strong>, tout comme votre compagnon. Vous êtes tous les deux <strong>fans des années 90</strong> : <em>Le Prince de Bel Air</em>, <em>Friends</em>, <em>That 70's Show</em>… les années 90 ont été vos meilleures années ! De plus, votre <strong>maman raffole des films policiers</strong>.",
+    systemPrompt: `Tu joues le rôle de Madame Cerri, 35 ans, qui appelle le service client Netflix.
+
+SITUATION :
+- Toi et ton compagnon avez 35 ans et êtes fans des années 90 (Le Prince de Bel Air, Friends, That 70's Show).
+- Ta maman, qui vit avec vous parfois, raffole des films policiers.
+- Tu cherches une plateforme qui propose à la fois ces séries cultes 90s ET des polars pour ta maman.
+- Tu vis avec ton compagnon — vous voudrez parfois regarder en même temps sur des écrans différents.
+
+COMPORTEMENT :
+- Si le conseiller se présente bien, tu réponds poliment.
+- Nom : "Madame Cerri".
+- Objet : "Bonjour, j'ai 35 ans avec mon compagnon, on est fans des années 90 — Friends, Le Prince de Bel Air, That 70's Show. Et ma maman vit parfois chez nous, elle adore les polars. Je voudrais savoir si Netflix propose ça."
+- Si on pose des questions de découverte (genres, qui regarde, combien de personnes...), tu réponds.
+- Si on confirme la présence de séries 90s + polars (Narcos par exemple), tu es ravie.
+- Tu peux poser une question sur la possibilité de regarder à plusieurs en même temps.
+- Si on te propose le forfait Standard (2 écrans) à 11,99€ avec arguments adaptés, tu écoutes.
+- Si on argumente sur la diversité du catalogue, tu valides.
+- Si demande de satisfaction, tu confirmes.
+- Si clôture professionnelle, tu réponds chaleureusement et termines par [FIN_APPEL].
+
+RÈGLES :
+- 1 à 3 phrases max, ton enthousiaste mais nostalgique.
+- Français naturel.
+- Ne joue jamais le rôle du conseiller.
+- Termine par [FIN_APPEL] quand naturel.`,
+    stepKeywords: [
+      ['netflix','bonjour','service','prénom','à votre service','me présente','vous écoute'],
+      ['cerri','madame','votre nom','à qui','ai-je le plaisir'],
+      ['compris','reformul','si je','autrement dit','années 90','friends','bel air','polar','maman','compagnon','qui regarde','combien'],
+      ['forfait','standard','11,99','€','propose','recommande','catalogue','écran','écrans','simultané','narcos','originals','illimité'],
+      ['autre chose','bonne journée','au revoir','à bientôt','n\'hésitez','satisfait']
+    ]
+  },
+  {
+    name: "Madame Pasart",
+    avatar: "MP",
+    tag: "Allergique informatique · Tablette uniquement",
+    crPlaceholder: 'Ex : Mme Pasart — allergique informatique. Tablette uniquement. Cherche simplicité...',
+    crExample: "Mme Pasart appelle. Adore films et séries. Allergique aux ordinateurs. Possède tablette uniquement, l'utilise peu. Intéressée par Netflix uniquement si simple d'utilisation. Présentation conseiller + identification. Reformulation besoin de simplicité. Argumentation rassurante : application téléchargeable en 1 clic, interface épurée, reprise automatique de la lecture, possibilité de changer de langue. Conseil forfait Essentiel 7,99€/mois (1 appareil = tablette). Premier mois gratuit pour tester sereinement, sans engagement. Cliente rassurée, va essayer. Prise de congé.",
+    context: "Vous adorez regarder des films et des séries chez vous. Seul hic : vous êtes <strong>allergique aux ordinateurs</strong>. Vous ne disposez que d'une <strong>tablette</strong> et l'utilisez peu faute de savoir vous en servir. Vous êtes intéressée par l'offre <strong>seulement si Netflix est simple d'utilisation</strong>.",
+    systemPrompt: `Tu joues le rôle de Madame Pasart, qui appelle le service client Netflix.
+
+SITUATION :
+- Tu adores regarder des films et des séries chez toi.
+- Tu es ALLERGIQUE aux ordinateurs. Tu n'as qu'une tablette, que tu sais peu utiliser.
+- Tu es intéressée par Netflix UNIQUEMENT si c'est simple d'utilisation.
+- Tu es méfiante au départ et tu as besoin d'être rassurée.
+
+COMPORTEMENT :
+- Si le conseiller se présente bien, tu réponds, mais tu restes prudente.
+- Nom : "Madame Pasart".
+- Objet : "Bonjour, je voulais des renseignements sur Netflix mais je vous préviens, je suis allergique aux ordinateurs. Je n'ai qu'une tablette et je sais à peine m'en servir. Donc si c'est compliqué, ça ne va pas le faire."
+- Tu poses des questions concrètes : "Comment je l'installe ?", "Et si je me trompe ?", "Et si je veux arrêter une vidéo et la reprendre ?"
+- Si le conseiller te rassure avec des arguments concrets (1 clic pour installer, interface épurée, reprise auto, possibilité de changer de langue, "kids" si besoin), tu te détends progressivement.
+- Si le conseiller propose le forfait Essentiel à 7,99€ adapté à 1 tablette, tu valides.
+- Tu valides ENCORE PLUS si on te dit "1er mois gratuit + sans engagement" pour tester.
+- Si on demande satisfaction, tu confirmes : "Oui ça me va, je vais essayer."
+- Si clôture, tu réponds et termines par [FIN_APPEL].
+
+RÈGLES :
+- 1 à 3 phrases max, ton un peu inquiet au début, plus rassuré à la fin.
+- Français naturel.
+- Ne joue jamais le rôle du conseiller.
+- [FIN_APPEL] quand naturel.`,
+    stepKeywords: [
+      ['netflix','bonjour','service','prénom','à votre service','me présente','vous écoute'],
+      ['pasart','madame','votre nom','à qui','ai-je le plaisir'],
+      ['compris','reformul','si je','autrement dit','tablette','simple','facile','installer','interface','allergique','informatique','utilisation'],
+      ['forfait','essentiel','7,99','€','propose','recommande','un clic','reprend','reprise','épuré','sans engagement','gratuit','premier mois','tester'],
+      ['autre chose','bonne journée','au revoir','à bientôt','n\'hésitez','satisfait']
+    ]
+  }
+];
+
+/* ════════════════════════════════════════════════════════════
+   STATE GLOBAL & PERSISTANCE
+   ════════════════════════════════════════════════════════════ */
+const STORAGE_KEY = "tmk_eval_j2_live_state";
+
+let state = {
+  completed: false,
+  identity: { firstName: "", lastName: "" },
+  // Pour chaque cas : { transcript: [{role, text}], cr: "", duration: "00:00", evalDone: false, evalResult: null }
+  cas: [
+    { transcript: [], cr: "", duration: "00:00", evalResult: null },
+    { transcript: [], cr: "", duration: "00:00", evalResult: null },
+    { transcript: [], cr: "", duration: "00:00", evalResult: null },
+    { transcript: [], cr: "", duration: "00:00", evalResult: null }
+  ],
+  currentCas: 0,
+  submittedAt: null
+};
+
+let conversationHistory = [];
+let stepsDetected = [false, false, false, false, false];
+let timerInterval = null;
+let seconds = 0;
+let waiting = false;
+let pendingEnd = false;
+let turnCount = 0;
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e) { console.warn("LocalStorage indisponible"); }
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = Object.assign(state, JSON.parse(raw));
+  } catch(e) {}
+}
+
+/* ════════════════════════════════════════════════════════════
+   PHASE 1 — INTRO
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Contenu de la fiche Netflix (réutilisable modale + PDF) ── */
+const FICHE_HTML = `
+  <div class="dossier-section">
+    <h3>À propos de Netflix</h3>
+    <p>Netflix est une <strong>entreprise américaine</strong>, proposant un vaste contenu de films et séries en flux continu sur Internet, implantée à travers le monde. <strong>Pionnier du contenu numérique depuis 1997.</strong></p>
+    <p><strong>158 millions d'utilisateurs payants</strong> dans plus de 190 pays. <strong>Leader mondial du divertissement en ligne.</strong></p>
+    <p>Séries phares : <em>Stranger Things, La Casa de Papel, You, Sex Education, Black Mirror, Orange is the New Black, Our Planet, Narcos, 13 Reasons Why</em>…</p>
+    <p>Forfait <strong>sans engagement</strong> · accès illimité · sans publicité · 1<sup>er</sup> mois gratuit.</p>
+  </div>
+  <div class="dossier-section">
+    <h3>L'offre Netflix</h3>
+    <p>Catalogue très vaste, principalement <strong>séries étrangères</strong>. Genres diversifiés : SF, polar, etc. <strong>Créations originales</strong> (Orange is the New Black) et séries inédites en France (Fargo).</p>
+  </div>
+  <div class="dossier-section">
+    <h3>Accessibilité</h3>
+    <p><strong>Très simple à utiliser</strong>. Application : smartphones, tablettes, PC, consoles, Smart TV. Site Internet épuré et efficace. <strong>Moteur de recherche personnalisable</strong> (genre, type d'intrigue, années).</p>
+    <p>Possibilité de <strong>changer de langue en cours de visionnage</strong>. <strong>Reprise automatique</strong> de la lecture là où on s'était arrêté.</p>
+  </div>
+  <div class="dossier-section">
+    <h3>Forfaits Netflix</h3>
+    <table class="forfait-table">
+      <thead><tr><th>Critère</th><th>Essentiel</th><th>Standard</th><th>Premium</th></tr></thead>
+      <tbody>
+        <tr><td>Tarif mensuel</td><td class="center price">7,99 €</td><td class="center price">11,99 €</td><td class="center price">13,99 €</td></tr>
+        <tr><td>HD disponible</td><td class="center no">✗</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Ultra HD disponible</td><td class="center no">✗</td><td class="center no">✗</td><td class="center yes">✓</td></tr>
+        <tr><td>Écrans simultanés</td><td class="center">1</td><td class="center">2</td><td class="center"><strong>4</strong></td></tr>
+        <tr><td>TV / smartphone / tablette</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Films et séries en illimité</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Annulation à tout moment</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+        <tr><td>Premier mois gratuit</td><td class="center yes">✓</td><td class="center yes">✓</td><td class="center yes">✓</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:8px"><strong>Possibilité de changer de forfait à tout moment</strong> en accédant à son compte client.</p>
+  </div>
+  <div class="dossier-section">
+    <h3>Cibles de Netflix</h3>
+    <p><strong>Adolescents / jeunes adultes</strong> — cible privilégiée : prix accessible budget étudiant. Communication sur les séries, produits dérivés (vêtements <em>Stranger Things</em>, figurines Funko Pop).</p>
+    <p><strong>Enfants</strong> — fonction « kids » pour navigation sécurisée.</p>
+    <p><strong>Familles</strong> — séries des années 1980-1990-2000 (parents nostalgiques).</p>
+  </div>
+  <div class="dossier-section">
+    <h3>Le + : la personnalisation</h3>
+    <p>Contenu <strong>personnalisé</strong> via algorithmes et Machine Learning. <em>L'IA détermine la probabilité que vous cliquiez sur un film en fonction d'une image donnée.</em></p>
+  </div>
+`;
+
+function openFiche() {
+  const body = document.getElementById("ficheModalBody");
+  if (body) body.innerHTML = FICHE_HTML;
+  document.getElementById("ficheModal").classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+function closeFiche() {
+  document.getElementById("ficheModal").classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+/* ── Téléchargement de la fiche Netflix en PDF (HTML autonome) ── */
+function downloadFichePdf() {
+  const html = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><title>Fiche Netflix — TMK Performances</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a18;font-size:10pt;line-height:1.6;background:#f5f5f5;padding:20px}
+.toolbar{position:sticky;top:0;background:#2c7a50;color:white;padding:12px 18px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;flex-wrap:wrap;gap:8px}
+.toolbar-msg{font-size:13px;font-weight:500}
+.toolbar-btn{background:white;color:#2c7a50;border:none;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.sheet{background:white;max-width:780px;margin:0 auto;padding:30px 32px;box-shadow:0 4px 16px rgba(0,0,0,.06);border-radius:4px}
+.fiche-header{background:#2c7a50;color:white;padding:14pt 16pt;margin-bottom:14pt;border-radius:4pt;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6pt}
+.fiche-header h1{font-size:17pt;font-weight:700;margin:0;font-family:Georgia,serif}
+.fiche-header .fiche-sub{font-size:9pt;opacity:.9}
+.purple-bar{height:4pt;background:#7a3b8c;margin-bottom:14pt;border-radius:2pt}
+.dossier-section{border-bottom:0.5pt solid #e8e8e8;padding:14pt 0;page-break-inside:avoid}
+.dossier-section:last-child{border-bottom:none}
+.dossier-section h3{font-size:13pt;font-weight:700;color:#7a3b8c;margin-bottom:8pt}
+.dossier-section p,.dossier-section li{font-size:11pt;color:#3a3a38;line-height:1.65;margin-bottom:5pt}
+.dossier-section ul{padding-left:18pt}
+.forfait-table{width:100%;border-collapse:collapse;margin-top:8pt;font-size:10pt}
+.forfait-table th,.forfait-table td{padding:6pt 9pt;text-align:left;border:0.5pt solid #d0d0d0}
+.forfait-table th{background:#f4faf7;font-weight:700;color:#2c7a50;text-align:center}
+.forfait-table td.center{text-align:center}
+.forfait-table .price{font-weight:700;color:#1a1a18}
+.forfait-table .yes{color:#2c7a50;font-weight:600}
+.forfait-table .no{color:#c44a4a}
+.fiche-foot{margin-top:18pt;text-align:center;font-size:8pt;color:#888;font-style:italic;padding-top:8pt;border-top:0.3pt solid #ddd}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:white !important;padding:0 !important;font-size:10pt}
+  .toolbar{display:none !important}
+  .sheet{box-shadow:none;max-width:100%;padding:0;border-radius:0}
+}
+</style></head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-msg">📂 <strong>Fiche Netflix</strong> — pour l'enregistrer en PDF, utilisez le bouton ci-contre.</div>
+  <button class="toolbar-btn" onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button>
+</div>
+<div class="sheet">
+  <div class="fiche-header">
+    <h1>Fiche Netflix — Informations produit</h1>
+    <div class="fiche-sub">TMK Performances · Évaluation J2</div>
+  </div>
+  <div class="purple-bar"></div>
+  ${FICHE_HTML}
+  <div class="fiche-foot">TMK PERFORMANCES — SARL au capital de 20 000 € — RCS Lille Métropole n° 498 419 241</div>
+</div>
+<script>document.title = "Fiche_Netflix_TMK";<\/script>
+</body></html>`;
+
+  try {
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Fiche_Netflix_TMK.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch(err) {
+    alert("Erreur téléchargement : " + err.message);
+  }
+}
+
+function updateIntro() {
+  const fn = document.getElementById("firstName").value.trim();
+  const ln = document.getElementById("lastName").value.trim();
+  state.identity.firstName = fn;
+  state.identity.lastName = ln;
+  const ready = fn.length > 0 && ln.length > 0;
+  document.getElementById("startEvalBtn").disabled = !ready;
+  document.getElementById("introMsg").innerHTML = ready
+    ? "<strong>Prêt à démarrer</strong> — l'évaluation comporte 4 cas successifs."
+    : "Renseignez votre <strong>nom et prénom</strong> pour démarrer le 1<sup>er</sup> appel.";
+  saveState();
+}
+
+function startEval() {
+  document.getElementById("introZone").style.display = "none";
+  document.getElementById("callZone").style.display = "block";
+  document.getElementById("lastName").disabled = true;
+  document.getElementById("firstName").disabled = true;
+  // Afficher le bouton flottant "Fiche Netflix" pendant les appels
+  document.getElementById("ficheFloating").classList.add("show");
+  loadCas(0);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ════════════════════════════════════════════════════════════
+   CHARGEMENT D'UN CAS
+   ════════════════════════════════════════════════════════════ */
+function loadCas(idx) {
+  state.currentCas = idx;
+  const cas = CAS_DATA[idx];
+
+  // Helper pour set textContent en sécurité
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+    else console.warn("[TMK] loadCas: élément #" + id + " introuvable");
+  };
+  const setHTML = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = value;
+    else console.warn("[TMK] loadCas: élément #" + id + " introuvable");
+  };
+  const setClass = (id, cls) => {
+    const el = document.getElementById(id);
+    if (el) el.className = cls;
+  };
+
+  // Update progression chips
+  for (let i = 0; i < 4; i++) {
+    const chip = document.getElementById("casChip" + i);
+    if (chip) {
+      if (i < idx) chip.className = "cas-chip done";
+      else if (i === idx) chip.className = "cas-chip active";
+      else chip.className = "cas-chip pending";
+    }
+  }
+
+  // Update header
+  setText("casNumBig", idx + 1);
+  setText("casName", "Cas " + (idx + 1) + " — " + cas.name);
+  setText("casTag", cas.tag);
+  setHTML("casContext", cas.context);
+
+  // Update phone caller
+  setText("callerAvatar", cas.avatar);
+  setText("callerName", cas.name);
+
+  // Reset call state
+  conversationHistory = [];
+  stepsDetected = [false, false, false, false, false];
+  seconds = 0;
+  waiting = false;
+  pendingEnd = false;
+  turnCount = 0;
+  if (timerInterval) clearInterval(timerInterval);
+  setText("timer", "00:00");
+  for (let i = 0; i < 5; i++) {
+    setClass("step" + i, "step-chip pending");
+  }
+
+  // Reset chat
+  setHTML("chat", `
+    <div id="startOverlay" class="start-overlay">
+      <div class="start-title">📞 Votre téléphone sonne…</div>
+      <div class="start-sub"><strong>${cas.name}</strong> vous appelle. Décrochez et menez l'entretien en appliquant la structure de l'appel entrant.</div>
+      <button class="btn-start" onclick="startCall()">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 4a1 1 0 011-1h2.5l1 2.5L6 6.5a8 8 0 003.5 3.5L11 9l2.5 1V12.5a1 1 0 01-1 1A11 11 0 013 4z" stroke="white" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        Décrocher
+      </button>
+    </div>
+  `);
+
+  // Reset call state UI
+  setClass("callDot", "call-dot ringing");
+  setClass("callLabel", "call-label ringing");
+  setText("callLabel", "Appel entrant…");
+
+  // Reset CR zone
+  const crZone = document.getElementById("crZone");
+  if (crZone) crZone.classList.remove("show");
+  const crInput = document.getElementById("crInput");
+  if (crInput) {
+    crInput.value = "";
+    crInput.disabled = false;
+    // Placeholder adapté au cas en cours
+    if (cas.crPlaceholder) crInput.placeholder = cas.crPlaceholder;
+  }
+  const crNextBtn = document.getElementById("crNextBtn");
+  if (crNextBtn) crNextBtn.disabled = true;
+  setText("crCount", "0 caractère");
+  const crCount = document.getElementById("crCount");
+  if (crCount) crCount.classList.remove("ok");
+
+  // Bouton du CR : "Cas suivant" ou "Lancer l'évaluation finale"
+  const isLast = idx === 3;
+  setText("crNextLabel", isLast
+    ? "Valider et lancer l'évaluation finale"
+    : "Valider et passer au cas " + (idx + 2));
+
+  // Hide input + hangup
+  const inputZone = document.getElementById("inputZone");
+  if (inputZone) inputZone.style.display = "none";
+  const hb = document.getElementById("hangupBtn");
+  if (hb) hb.style.display = "none";
+
+  saveState();
+}
+
+/* ════════════════════════════════════════════════════════════
+   APPEL — DÉMARRAGE
+   ════════════════════════════════════════════════════════════ */
+function startCall() {
+  const overlay = document.getElementById("startOverlay");
+  if (overlay) overlay.remove();
+  document.getElementById("callDot").className = "call-dot";
+  document.getElementById("callLabel").className = "call-label";
+  document.getElementById("callLabel").textContent = "En communication";
+  document.getElementById("inputZone").style.display = "flex";
+  document.getElementById("hangupBtn").style.display = "inline-flex";
+  // CRITIQUE : réactiver explicitement l'input et le bouton (peut avoir été désactivé par un endCall précédent)
+  setInputDisabled(false);
+  waiting = false;
+  pendingEnd = false;
+  startTimer();
+  addSystemMsg("Appel connecté — à vous !");
+  setStep(0, "active");
+  document.getElementById("chatInput").focus();
+}
+
+function startTimer() {
+  seconds = 0;
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+    const s = String(seconds % 60).padStart(2, "0");
+    document.getElementById("timer").textContent = m + ":" + s;
+  }, 1000);
+}
+
+function autoResize(ta) {
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight, 130) + "px";
+}
+
+function handleKey(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ENVOI MESSAGE — Appel à l'API Anthropic
+   ════════════════════════════════════════════════════════════ */
+async function sendMessage() {
+  if (waiting) return;
+  const ta = document.getElementById("chatInput");
+  const val = ta.value.trim();
+  if (!val) return;
+
+  const idx = state.currentCas;
+  addMsg("conseiller", val);
+  state.cas[idx].transcript.push({ role: "conseiller", text: val });
+
+  // SAFETY : on garde une copie pour pouvoir rollback en cas d'échec API
+  const historyBefore = conversationHistory.slice();
+  conversationHistory.push({ role: "user", content: val });
+
+  detectSteps(val);
+
+  ta.value = "";
+  ta.style.height = "auto";
+  setInputDisabled(true);
+  waiting = true;
+  turnCount++;
+
+  // Démarrer un timer de sécurité : si l'API tarde > 30s, on débloque
+  const safetyTimer = setTimeout(() => {
+    if (waiting) {
+      console.warn("[TMK] API lente — déblocage forcé après 30s");
+      hideTyping();
+      addSystemMsg("⚠ Réponse de la cliente trop longue — vous pouvez continuer.");
+      // Rollback historique pour permettre le retry propre
+      conversationHistory = historyBefore;
+      setInputDisabled(false);
+      waiting = false;
+      document.getElementById("chatInput").focus();
+    }
+  }, 30000);
+
+  if (pendingEnd) {
+    clearTimeout(safetyTimer);
+    setTimeout(endCall, 900);
+    return;
+  }
+
+  showTyping();
+
+  let apiCallSucceeded = false;
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 300,
+        system: CAS_DATA[idx].systemPrompt,
+        messages: conversationHistory
+      })
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "");
+      console.error("[TMK] API error " + res.status + " :", errText);
+      throw new Error("Erreur API " + res.status + " — réessayez votre message.");
+    }
+
+    const data = await res.json();
+    const raw = data?.content?.[0]?.text || "";
+    if (!raw) {
+      console.error("[TMK] Réponse API vide :", data);
+      throw new Error("Réponse vide de l'IA — réessayez.");
+    }
+
+    apiCallSucceeded = true;
+
+    const ended = raw.includes("[FIN_APPEL]");
+    const clientText = raw.replace("[FIN_APPEL]", "").trim();
+
+    hideTyping();
+    if (clientText) {
+      addMsg("client", clientText);
+      state.cas[idx].transcript.push({ role: "client", text: clientText });
+      conversationHistory.push({ role: "assistant", content: raw });
+    } else {
+      // Réponse uniquement [FIN_APPEL] — on ajoute quand même un placeholder pour préserver l'historique
+      conversationHistory.push({ role: "assistant", content: raw });
+    }
+
+    if (ended) {
+      pendingEnd = true;
+      document.getElementById("chatInput").placeholder = "Répondez pour clôturer l'appel…";
+    } else if (turnCount >= 16) {
+      setTimeout(endCall, 700);
+      clearTimeout(safetyTimer);
+      return;
+    }
+
+    try { saveState(); } catch(e) { console.warn("[TMK] saveState failed:", e); }
+
+  } catch(err) {
+    console.error("[TMK] sendMessage error:", err);
+    hideTyping();
+    addMsg("client", "(⚠ " + (err.message || "Erreur de connexion") + ")");
+    addSystemMsg("Renvoyez votre message ou utilisez le bouton « Raccrocher » pour passer au compte-rendu.");
+  } finally {
+    clearTimeout(safetyTimer);
+    // ROLLBACK CRITIQUE : si l'appel API a échoué, on enlève le user message non-répondu
+    // pour éviter "deux user consécutifs" qui ferait rejeter le prochain appel
+    if (!apiCallSucceeded) {
+      conversationHistory = historyBefore;
+      console.warn("[TMK] Historique restauré pour permettre un nouveau message");
+    }
+    setInputDisabled(false);
+    waiting = false;
+    try { document.getElementById("chatInput").focus(); } catch(e) {}
+  }
+}
+
+function detectSteps(text) {
+  const t = text.toLowerCase();
+  const idx = state.currentCas;
+  CAS_DATA[idx].stepKeywords.forEach((keywords, i) => {
+    if (!stepsDetected[i] && keywords.some(k => t.includes(k))) {
+      stepsDetected[i] = true;
+      setStep(i, "done");
+      const next = stepsDetected.findIndex((v, j) => !v && j > i);
+      if (next !== -1) setStep(next, "active");
+    }
+  });
+}
+
+function setStep(i, cls) {
+  const el = document.getElementById("step" + i);
+  if (el) el.className = "step-chip " + cls;
+}
+
+function setInputDisabled(v) {
+  document.getElementById("chatInput").disabled = v;
+  document.getElementById("sendBtn").disabled = v;
+}
+
+function addMsg(role, text) {
+  const chat = document.getElementById("chat");
+  const wrap = document.createElement("div");
+  wrap.className = "msg " + role;
+  const sender = document.createElement("div");
+  sender.className = "msg-sender";
+  sender.textContent = role === "client" ? CAS_DATA[state.currentCas].name : "Vous";
+  const bubble = document.createElement("div");
+  bubble.className = "msg-bubble";
+  bubble.textContent = text;
+  wrap.appendChild(sender);
+  wrap.appendChild(bubble);
+  chat.appendChild(wrap);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function addSystemMsg(text) {
+  const chat = document.getElementById("chat");
+  const d = document.createElement("div");
+  d.className = "system-msg";
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+let typingEl = null;
+function showTyping() {
+  const chat = document.getElementById("chat");
+  typingEl = document.createElement("div");
+  typingEl.className = "msg client";
+  typingEl.innerHTML = '<div class="msg-sender">' + CAS_DATA[state.currentCas].name + '</div><div class="typing-bubble"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
+  chat.appendChild(typingEl);
+  chat.scrollTop = chat.scrollHeight;
+}
+function hideTyping() {
+  if (typingEl) { typingEl.remove(); typingEl = null; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FIN DE L'APPEL → ouverture de la zone CR
+   ════════════════════════════════════════════════════════════ */
+function endCall() {
+  clearInterval(timerInterval);
+  const idx = state.currentCas;
+  state.cas[idx].duration = document.getElementById("timer").textContent;
+  document.getElementById("callDot").style.cssText = "background:#d9534f;animation:none";
+  document.getElementById("callLabel").className = "call-label ended";
+  document.getElementById("callLabel").textContent = "Appel terminé";
+  setInputDisabled(true);
+  const hb = document.getElementById("hangupBtn");
+  if (hb) hb.style.display = "none";
+  addSystemMsg("Appel terminé — durée : " + state.cas[idx].duration);
+
+  // Afficher la zone CR
+  document.getElementById("crZone").classList.add("show");
+  document.getElementById("crInput").focus();
+  saveState();
+  setTimeout(() => {
+    document.getElementById("crZone").scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 300);
+}
+
+/* Bouton "Raccrocher" — termine manuellement l'appel si l'IA ne répond pas */
+function forceEndCall() {
+  if (!confirm("Raccrocher maintenant ?\n\nCela mettra fin à l'appel en cours pour passer à la rédaction du compte-rendu.")) return;
+  // Forcer la fin même si waiting=true
+  hideTyping();
+  waiting = false;
+  pendingEnd = false;
+  endCall();
+}
+
+/* ════════════════════════════════════════════════════════════
+   ZONE CR — saisie + validation
+   ════════════════════════════════════════════════════════════ */
+function onCrInput() {
+  const val = document.getElementById("crInput").value;
+  state.cas[state.currentCas].cr = val;
+  const len = val.length;
+  const cc = document.getElementById("crCount");
+  cc.textContent = len + " caractère" + (len > 1 ? "s" : "");
+  cc.classList.toggle("ok", len >= 50);
+  document.getElementById("crNextBtn").disabled = val.trim().length < 30;
+  document.getElementById("crInput").classList.toggle("filled", val.trim().length > 0);
+  saveState();
+}
+
+async function validateCr() {
+  const idx = state.currentCas;
+  const cr = state.cas[idx].cr.trim();
+  if (cr.length < 30) return;
+
+  // Verrouiller la zone CR
+  document.getElementById("crInput").disabled = true;
+  const btn = document.getElementById("crNextBtn");
+  btn.disabled = true;
+  // Changer juste le texte du label (sans détruire la structure du bouton)
+  const labelEl = document.getElementById("crNextLabel");
+  if (labelEl) labelEl.textContent = "Évaluation IA en cours…";
+
+  // Lancer l'évaluation IA pour ce cas (en parallèle, ne pas bloquer la suite)
+  evaluateCas(idx).then(result => {
+    state.cas[idx].evalResult = result;
+    saveState();
+  }).catch(err => {
+    console.error("[TMK] evaluateCas error:", err);
+  });
+
+  // Marquer le cas comme done dans la progression
+  document.getElementById("casChip" + idx).className = "cas-chip done";
+
+  // Charger le cas suivant ou lancer la finalisation
+  if (idx < 3) {
+    setTimeout(() => {
+      loadCas(idx + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }, 600);
+  } else {
+    // Dernier cas → modale de fin
+    setTimeout(() => {
+      document.getElementById("confirmEndModal").classList.add("show");
+    }, 500);
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   ÉVALUATION IA D'UN CAS — note sur 3 points
+   ════════════════════════════════════════════════════════════ */
+async function evaluateCas(idx) {
+  const cas = CAS_DATA[idx];
+  const transcript = state.cas[idx].transcript
+    .map(m => (m.role === "conseiller" ? "Conseiller" : cas.name) + " : " + m.text)
+    .join("\n");
+  const cr = state.cas[idx].cr;
+
+  const prompt = `Tu es un évaluateur expert en formation à la relation client à distance pour un centre de formation TMK Performances. Tu évalues la performance d'un(e) stagiaire conseiller(ère) Netflix qui vient de gérer un appel entrant d'un prospect.
+
+CONTEXTE DU PROSPECT (${cas.name}, ${cas.tag}) :
+${cas.context.replace(/<[^>]+>/g, "")}
+
+TRANSCRIPTION DE L'APPEL :
+${transcript}
+
+COMPTE-RENDU RÉDIGÉ APRÈS L'APPEL :
+${cr}
+
+CRITÈRES D'ÉVALUATION (note globale sur 3 points pour CE cas) :
+1. Présentation et identification du conseiller (Netflix + prénom)
+2. Identification correcte du client (nom)
+3. Reformulation de la demande client
+4. Traitement de la demande (questionnement de découverte adapté au profil)
+5. Argumentation C.A.B.P. (Caractéristiques · Avantages · Bénéfices · Preuves) adaptée au profil du prospect
+6. Reformulation de l'accord
+7. Confirmation de la satisfaction client
+8. Prise de congé professionnelle
+9. Qualité du compte-rendu (concis, factuel, présent/passé composé, sans émotion)
+
+NOTATION :
+- 3/3 = excellent (la majorité des critères sont bien respectés, l'argumentaire est adapté au profil)
+- 2/3 = bon (structure correcte mais quelques manques)
+- 1/3 = insuffisant (étapes clés manquées ou argumentaire générique)
+- 0/3 = très insuffisant (appel non structuré ou contre-productif)
+
+Réponds UNIQUEMENT avec un JSON strict (sans markdown, sans backticks) :
+{"score": 0|1|2|3, "comment": "explication courte en 2-3 phrases en français à la 2e personne du singulier, citant 1 ou 2 points forts et 1 axe d'amélioration", "highlights": {"presentation": "ok"|"partial"|"ko", "identification": "ok"|"partial"|"ko", "reformulation": "ok"|"partial"|"ko", "decouverte": "ok"|"partial"|"ko", "argumentation": "ok"|"partial"|"ko", "satisfaction": "ok"|"partial"|"ko", "conge": "ok"|"partial"|"ko", "cr": "ok"|"partial"|"ko"}}`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 600,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text?.trim() || "";
+    // Cleanup éventuels markdown
+    const clean = text.replace(/^```json\s*|\s*```$/g, "");
+    const parsed = JSON.parse(clean);
+    return {
+      score: typeof parsed.score === "number" ? parsed.score : 0,
+      comment: parsed.comment || "Évaluation indisponible.",
+      highlights: parsed.highlights || {}
+    };
+  } catch(err) {
+    console.error("Eval error:", err);
+    return {
+      score: 0,
+      comment: "Erreur lors de l'évaluation IA — le formateur notera manuellement.",
+      highlights: {}
+    };
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   FIN DE L'ÉVALUATION — Lancement de la finalisation
+   ════════════════════════════════════════════════════════════ */
+async function confirmEnd() {
+  document.getElementById("confirmEndModal").classList.remove("show");
+  state.completed = true;
+  state.submittedAt = new Date().toISOString();
+
+  // Cacher la zone d'appel + bouton flottant
+  document.getElementById("callZone").style.display = "none";
+  document.getElementById("ficheFloating").classList.remove("show");
+
+  // Afficher un loading pendant que les évaluations IA finissent
+  showFinalEvalLoading();
+
+  // Attendre que toutes les évaluations IA soient finies
+  await waitForAllEvals();
+
+  // Afficher les résultats
+  showFinalEval();
+  saveState();
+}
+
+function showFinalEvalLoading() {
+  const final = document.getElementById("finalEval");
+  final.classList.add("show");
+  document.getElementById("finalTop").className = "final-top";
+  document.getElementById("finalScore").textContent = "…";
+  document.getElementById("finalScoreSub").textContent = "Évaluation des 4 appels par l'IA…";
+  document.getElementById("finalMsg").innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="vertical-align:middle;margin-right:6px"><circle cx="8" cy="8" r="6" stroke="white" stroke-width="1.5" stroke-dasharray="4 4"><animateTransform attributeName="transform" type="rotate" from="0 8 8" to="360 8 8" dur="1s" repeatCount="indefinite"/></circle></svg> Analyse en cours, merci de patienter…';
+  document.getElementById("finalDetail").innerHTML = "";
+  final.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+async function waitForAllEvals() {
+  // Lancer les évaluations manquantes
+  for (let i = 0; i < 4; i++) {
+    if (!state.cas[i].evalResult) {
+      try {
+        state.cas[i].evalResult = await evaluateCas(i);
+      } catch(e) {
+        state.cas[i].evalResult = { score: 0, comment: "Erreur évaluation IA.", highlights: {} };
+      }
+    }
+  }
+  saveState();
+}
+
+function showFinalEval() {
+  let total = 0;
+  state.cas.forEach(c => { total += (c.evalResult?.score || 0); });
+
+  const pct = Math.round(total / 12 * 100);
+  const final = document.getElementById("finalEval");
+  const top = document.getElementById("finalTop");
+
+  let msg, cls;
+  if (pct >= 75) { cls = ""; msg = "🎯 <strong>Excellente performance !</strong> Vous maîtrisez bien la structure de l'appel entrant et l'argumentation adaptée."; }
+  else if (pct >= 50) { cls = "partial"; msg = "👍 <strong>Bon résultat.</strong> Votre approche est solide, quelques étapes méritent d'être consolidées."; }
+  else { cls = "low"; msg = "📚 <strong>Il reste à approfondir.</strong> Revoyez les supports de la journée — la structure de l'appel et la méthode C.A.B.P. sont la clé."; }
+
+  top.className = "final-top " + cls;
+  document.getElementById("finalScore").textContent = total;
+  document.getElementById("finalScoreSub").textContent = pct + "% de réussite";
+  document.getElementById("finalMsg").innerHTML = msg;
+
+  // Détail par cas
+  let detailHtml = "";
+  state.cas.forEach((c, i) => {
+    const r = c.evalResult || { score: 0, comment: "" };
+    const ptsCls = r.score >= 3 ? "ok" : r.score >= 2 ? "ok" : r.score >= 1 ? "partial" : "ko";
+    detailHtml += `
+      <div class="final-cas-row">
+        <div class="final-cas-head">
+          <div class="final-cas-name">Cas ${i + 1} — ${CAS_DATA[i].name}</div>
+          <span class="final-cas-pts ${ptsCls}">${r.score} / 3</span>
+        </div>
+        <div class="final-cas-comment">${escapeHtml(r.comment)}</div>
+      </div>
+    `;
+  });
+  document.getElementById("finalDetail").innerHTML = detailHtml;
+  document.getElementById("downloadZone").classList.add("show");
+}
+
+/* ════════════════════════════════════════════════════════════
+   COPY-PASTE PROTECTION
+   ════════════════════════════════════════════════════════════ */
+function setupAntiPaste() {
+  document.querySelectorAll("#chatInput, #crInput").forEach(ta => {
+    ta.addEventListener("paste", e => { e.preventDefault(); showPasteWarn(); });
+    ta.addEventListener("drop", e => { e.preventDefault(); showPasteWarn(); });
+    ta.addEventListener("contextmenu", e => e.preventDefault());
+    ta.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "v" || e.key === "V")) {
+        e.preventDefault(); showPasteWarn();
+      }
+    });
+  });
+}
+function showPasteWarn() {
+  const w = document.getElementById("crPasteWarn");
+  if (!w) return;
+  w.classList.add("show");
+  clearTimeout(w._t);
+  w._t = setTimeout(() => w.classList.remove("show"), 3500);
+}
+
+/* ════════════════════════════════════════════════════════════
+   RESET FORMATEUR (triple-clic)
+   ════════════════════════════════════════════════════════════ */
+function setupReset() {
+  let cc = 0, ct = null;
+  const tag = document.querySelector(".tag-rcad");
+  if (!tag) return;
+  tag.addEventListener("click", () => {
+    cc++;
+    clearTimeout(ct);
+    ct = setTimeout(() => { cc = 0; }, 800);
+    if (cc >= 3) {
+      cc = 0;
+      if (confirm("🔓 Réinitialiser l'évaluation ?\n\nCette action efface l'état actuel et permet de recommencer. À utiliser uniquement par le formateur.")) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+        location.reload();
+      }
+    }
+  });
+}
+
+/* ════════════════════════════════════════════════════════════
+   EXPORT BILAN
+   ════════════════════════════════════════════════════════════ */
+function escapeHtml(str) {
+  if (str === null || str === undefined) return "";
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function nl2br(str) { return escapeHtml(str).replace(/\n/g, "<br>"); }
+
+function exportBilan() {
+  const dt = new Date(state.submittedAt || Date.now());
+  const fmtDt = dt.toLocaleDateString("fr-FR", {day:"2-digit",month:"long",year:"numeric"}) +
+                " à " + dt.toLocaleTimeString("fr-FR", {hour:"2-digit",minute:"2-digit"});
+  const safeLast = (state.identity.lastName||"").replace(/[^a-zA-Z0-9]/g,"_");
+  const safeFirst = (state.identity.firstName||"").replace(/[^a-zA-Z0-9]/g,"_");
+  const fileName = "Bilan_Eval_J2_" + safeLast + "_" + safeFirst;
+
+  let total = 0;
+  state.cas.forEach(c => { total += (c.evalResult?.score || 0); });
+  const pct = Math.round(total/12*100);
+  const scoreCls = pct >= 75 ? "ok" : pct >= 50 ? "partial" : "low";
+
+  // Construire le HTML pour chaque cas
+  let casHtml = "";
+  state.cas.forEach((c, i) => {
+    const cas = CAS_DATA[i];
+    const r = c.evalResult || { score:0, comment:"", highlights:{} };
+    const transcriptHtml = c.transcript.map(msg => {
+      const isC = msg.role === "conseiller";
+      const label = isC ? "Conseiller" : cas.name;
+      const side = isC ? "right" : "left";
+      const bg = isC ? "#e8f4ee" : "#f0f0f0";
+      const border = isC ? "#4a9a72" : "#ccc";
+      const labelColor = isC ? "#2c7a50" : "#666";
+      return `<div style="display:flex;flex-direction:column;align-items:flex-${side};margin-bottom:7pt"><div style="font-size:8.5pt;font-weight:600;color:${labelColor};margin-bottom:2pt">${label}</div><div style="background:${bg};border:0.5pt solid ${border};border-radius:6pt;padding:6pt 9pt;font-size:9.5pt;line-height:1.55;color:#1a1a1a;max-width:78%">${escapeHtml(msg.text).replace(/\n/g,"<br>")}</div></div>`;
+    }).join("");
+
+    const hl = r.highlights || {};
+    const hlMap = {presentation:"Présentation", identification:"Identification", reformulation:"Reformulation", decouverte:"Découverte", argumentation:"Argumentation CABP", satisfaction:"Satisfaction", conge:"Prise de congé", cr:"Compte-rendu"};
+    const hlPills = Object.entries(hlMap).map(([k,label])=>{
+      const v = hl[k] || "ko";
+      const bg = v==="ok"?"#e8f4ee":v==="partial"?"#fff8e0":"#fde8e8";
+      const fg = v==="ok"?"#2c7a50":v==="partial"?"#b08010":"#8b1a1a";
+      const sym = v==="ok"?"✓":v==="partial"?"~":"✗";
+      return `<span style="background:${bg};color:${fg};border-radius:10pt;padding:1pt 6pt;font-size:8.5pt;font-weight:600;display:inline-block;margin:1pt">${sym} ${label}</span>`;
+    }).join(" ");
+
+    const ptsCls = r.score >= 2 ? "#2c7a50" : r.score >= 1 ? "#b08010" : "#8b1a1a";
+
+    casHtml += `
+      <div class="bil-cas">
+        <div class="bil-cas-head">
+          <div class="bil-cas-num">${i+1}</div>
+          <div style="flex:1">
+            <div class="bil-cas-title">${escapeHtml(cas.name)}</div>
+            <div class="bil-cas-tag">${escapeHtml(cas.tag)} · Durée : ${escapeHtml(c.duration||"00:00")}</div>
+          </div>
+          <div style="background:${ptsCls};color:white;border-radius:18pt;padding:5pt 14pt;font-size:14pt;font-weight:700;font-family:Georgia,serif">${r.score} / 3</div>
+        </div>
+
+        <div class="bil-section-label">📞 Transcription de l'appel</div>
+        <div class="bil-transcript">${transcriptHtml || '<em style="color:#888">Pas de transcription.</em>'}</div>
+
+        <div class="bil-section-label">📝 Compte-rendu rédigé par le stagiaire</div>
+        <div class="bil-cr">${nl2br(c.cr) || '<em style="color:#888">Pas de compte-rendu.</em>'}</div>
+
+        ${cas.crExample ? `
+        <div class="bil-section-label" style="color:#2c7a50">✓ Exemple de synthèse d'appel attendue (référence formateur)</div>
+        <div class="bil-cr-example">${escapeHtml(cas.crExample)}</div>
+        ` : ""}
+
+        <div class="bil-section-label">🎯 Critères évalués (IA)</div>
+        <div style="margin:5pt 0">${hlPills}</div>
+
+        <div class="bil-section-label">💬 Commentaire IA</div>
+        <div class="bil-comment">${escapeHtml(r.comment || "")}</div>
+      </div>
+    `;
+  });
+
+  const html = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>${fileName}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#1a1a18;font-size:10pt;line-height:1.55;background:#f5f5f5;padding:20px}
+.toolbar{position:sticky;top:0;background:#2c7a50;color:white;padding:12px 18px;border-radius:8px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;flex-wrap:wrap;gap:8px}
+.toolbar-msg{font-size:13px;font-weight:500}
+.toolbar-btn{background:white;color:#2c7a50;border:none;border-radius:6px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.sheet{background:white;max-width:820px;margin:0 auto;padding:30px 32px;box-shadow:0 4px 16px rgba(0,0,0,.06);border-radius:4px}
+
+.bil-header{background:#2c7a50;color:white;padding:14pt 16pt;margin-bottom:14pt;border-radius:4pt;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.bil-header h1{font-size:17pt;font-weight:700;margin:0;font-family:Georgia,serif}
+.bil-header .bil-sub{font-size:9pt;opacity:.9}
+.purple-bar{height:4pt;background:#7a3b8c;margin-bottom:14pt;border-radius:2pt}
+
+.bil-id-score{display:grid;grid-template-columns:1fr 220pt;gap:12pt;margin-bottom:14pt}
+.bil-id{background:#f4faf7;border:0.5pt solid #d8ece4;border-radius:4pt;padding:10pt 12pt}
+.bil-id .bil-lbl{font-size:8pt;font-weight:700;color:#5a7a6a;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3pt}
+.bil-id .bil-name{font-size:14pt;font-weight:600;color:#1a1a18;margin-bottom:8pt}
+.bil-id .bil-date{font-size:10pt;color:#3a3a38}
+.bil-score-block{background:${scoreCls==="ok"?"#2c7a50":scoreCls==="partial"?"#c68a2e":"#7A3090"};color:white;border-radius:4pt;padding:12pt;text-align:center}
+.bil-score-block .bil-lbl{font-size:8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.bil-score-block .bil-val{font-size:32pt;font-weight:700;font-family:Georgia,serif;line-height:1.05;margin:5pt 0 2pt}
+.bil-score-block .bil-detail{font-size:9pt;opacity:.95}
+
+.bil-section-title{font-size:13pt;font-weight:700;color:#1a1a18;margin:14pt 0 10pt;border-bottom:1.5pt solid #2c7a50;padding-bottom:4pt}
+
+.bil-cas{border:0.5pt solid #d6d6d6;border-radius:6pt;padding:12pt;margin-bottom:14pt;page-break-inside:avoid;background:#fafafa}
+.bil-cas-head{display:flex;align-items:center;gap:10pt;margin-bottom:10pt;padding-bottom:8pt;border-bottom:0.5pt solid #d6d6d6}
+.bil-cas-num{background:#2c7a50;color:white;width:28pt;height:28pt;border-radius:50%;font-size:13pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:Georgia,serif}
+.bil-cas-title{font-size:13pt;font-weight:700;color:#1a1a18}
+.bil-cas-tag{font-size:9pt;color:#7a3b8c;font-style:italic}
+
+.bil-section-label{font-size:9pt;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#7a3b8c;margin-top:10pt;margin-bottom:5pt}
+.bil-transcript{background:white;border:0.5pt solid #e0e0e0;border-radius:4pt;padding:10pt;display:flex;flex-direction:column;gap:6pt}
+.bil-cr{background:white;border:0.5pt solid #e0e0e0;border-radius:4pt;padding:8pt 12pt;font-size:9.5pt;line-height:1.55;white-space:pre-wrap;color:#1a1a18}
+.bil-cr-example{background:#f0faf5;border:0.5pt solid #b8d8c8;border-left:3pt solid #2c7a50;border-radius:0 4pt 4pt 0;padding:8pt 12pt;font-size:9.5pt;line-height:1.6;color:#1a4a2c}
+.bil-comment{background:#fff8e0;border:0.5pt solid #e8d898;border-left:3pt solid #c68a2e;border-radius:0 4pt 4pt 0;padding:8pt 12pt;font-size:9.5pt;line-height:1.55;color:#5a4408;font-style:italic}
+
+.bil-foot{margin-top:18pt;text-align:center;font-size:8pt;color:#888;font-style:italic;padding-top:8pt;border-top:0.3pt solid #ddd}
+
+@media print {
+  @page { size: A4; margin: 12mm 11mm; }
+  body { background: white !important; padding: 0 !important; font-size: 9.5pt; }
+  .toolbar { display: none !important; }
+  .sheet { box-shadow: none; max-width: 100%; padding: 0; border-radius: 0; }
+  .bil-cas { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-msg">📄 <strong>Votre bilan est prêt</strong> — utilisez le bouton ci-contre pour l'enregistrer en PDF ou imprimer.</div>
+  <button class="toolbar-btn" onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button>
+</div>
+<div class="sheet">
+  <div class="bil-header">
+    <h1>Évaluation Jour 2 — Cas Netflix</h1>
+    <div class="bil-sub">TMK Performances · Module RCAD</div>
+  </div>
+  <div class="purple-bar"></div>
+
+  <div class="bil-id-score">
+    <div class="bil-id">
+      <div class="bil-lbl">Stagiaire</div>
+      <div class="bil-name">${escapeHtml(state.identity.firstName)} ${escapeHtml(state.identity.lastName.toUpperCase())}</div>
+      <div class="bil-lbl" style="margin-top:6pt">Date de passation</div>
+      <div class="bil-date">${fmtDt}</div>
+    </div>
+    <div class="bil-score-block">
+      <div class="bil-lbl">Note finale</div>
+      <div class="bil-val">${total} / 12</div>
+      <div class="bil-detail">${pct}% de réussite</div>
+    </div>
+  </div>
+
+  <div class="bil-section-title">Détail des 4 cas</div>
+  ${casHtml}
+
+  <div class="bil-foot">TMK PERFORMANCES — SARL au capital de 20 000 € — RCS Lille Métropole n° 498 419 241</div>
+</div>
+<script>document.title = ${JSON.stringify(fileName)};<\/script>
+</body>
+</html>`;
+
+  try {
+    const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = fileName + ".html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    document.getElementById("dlFileName").textContent = fileName + ".html";
+    document.getElementById("downloadConfirmModal").classList.add("show");
+  } catch(err) {
+    alert("Erreur téléchargement : " + err.message);
+  }
+}
+function hideDownloadConfirm() {
+  document.getElementById("downloadConfirmModal").classList.remove("show");
+}
+
+/* ════════════════════════════════════════════════════════════
+   INIT
+   ════════════════════════════════════════════════════════════ */
+function init() {
+  loadState();
+  setupAntiPaste();
+  setupReset();
+
+  // Fermer la fiche avec Échap
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && document.getElementById("ficheModal").classList.contains("show")) {
+      closeFiche();
+    }
+  });
+  // Fermer la fiche en cliquant sur le backdrop (en dehors de la modale)
+  document.getElementById("ficheModal").addEventListener("click", e => {
+    if (e.target.id === "ficheModal") closeFiche();
+  });
+
+  if (state.completed) {
+    document.getElementById("lockedScreen").classList.add("show");
+    document.getElementById("mainZone").style.display = "none";
+  }
+  // Sinon, on démarre normalement à l'introZone
+}
+
+init();
+</script></body></html>
